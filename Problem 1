@@ -1,0 +1,50 @@
+#include <iostream>
+using namespace std;
+double findAverage(int arr[], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++)
+        sum += arr[i];
+    return static_cast<double>(sum) / n;
+}
+int findSum(int arr[], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++)
+        sum += arr[i];
+    return sum;
+}
+int findMax(int arr[], int n) {
+    int maxVal = arr[0];
+    for (int i = 1; i < n; i++)
+        if (arr[i] > maxVal)
+            maxVal = arr[i];
+    return maxVal;
+}
+int findMin(int arr[], int n) {
+    int minVal = arr[0];
+    for (int i = 1; i < n; i++)
+        if (arr[i] < minVal)
+            minVal = arr[i];
+    return minVal;
+}
+int main() {
+    int n;
+    int arr[5];
+    cout << "Enter the number of integers (1 to 5): ";
+    cin >> n;
+    if (n < 1 || n > 5) {
+        cout << "Invalid number of integers. Please enter between 1 and 5." << endl;
+        return 0;
+    }
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter integer Number "<<i+1<<": ";
+        cin >> arr[i];
+    }
+
+    cout << "\nStatistics Results:\n";
+    cout << "Sum      : " << findSum(arr, n) << endl;
+    cout << "Average  : " << findAverage(arr, n) << endl;
+    cout << "Maximum  : " << findMax(arr, n) << endl;
+    cout << "Minimum  : " << findMin(arr, n) << endl;
+    return 0;
+}
